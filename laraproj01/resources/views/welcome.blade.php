@@ -1,10 +1,8 @@
-<div class="container">
+@extends('layouts.app')
+@section('judulpage','Welcome Page')
 
-<a href="./">Home</a>
-<a href="./teman">Teman</a>
-
-</div>
-
+@section('konten')
 <div class="container">
     <h3>Welcome</h3>
 </div>
+@endsection
