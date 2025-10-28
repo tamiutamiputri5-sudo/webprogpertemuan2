@@ -1,32 +1,30 @@
 @extends('layouts.app')
-@section('judulpage','Welcome Page')
+@section('judulpage','Data Teman') 
 
 @section('konten')
 <div class="container">
     <h3>Data Teman</h3>
 
     @if(empty($dt))
-         <p>Tidak ada Data</p>
+        <p>Tidak ada Data</p>
     @else
-   <table class="table table-hover">
-        <tr>
+    <table class="table table-hover">
+    <thead>
+    <tr>
         <th>ID Buku</th>
-        <th>namateman</th>
-        <th>alamat</th>
-        <th>kota</th>
-        <th>telp</th>
-        <th>wa</th>
+        <th>Nama Teman</th>
+        <th></th>
     </tr>
+    </thead>
+    <tbody>
     @foreach($dt as $d)
     <tr>
         <td>{{ $d['idbuku'] }}</td>
         <td>{{ $d['namateman'] }}</td>
-        <td>Jl. Merpati No. 12</td>
-        <td>Jakarta</td>
-        <td>0211234567</td>
-        <td>081234567890</td>
+        <td><a class="btn btn-warning btn-sm" href="{{ route('dtteman.detail',$d['idbuku']) }}"> detail </a></td>
     </tr>
     @endforeach
+    </tbody>
     </table>
     @endif
 

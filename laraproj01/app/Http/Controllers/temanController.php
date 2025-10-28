@@ -6,26 +6,35 @@ use Illuminate\Http\Request;
 
 class temanController extends Controller
 {
+    private $dta = [
+        [
+            'idbuku'=>1,
+            'namateman'=>'Yuanes Idah Blili',
+            'alamat'=>'Jl. Lurus Terus Blok D.29A',
+            'kota'=>'Denpasar',
+            'telp'=>'03611011',
+            'wa'=>'08778877',
+        ],
+        [
+            'idbuku'=>2,
+            'namateman'=>'Yunita Sari dewi Purnama',
+            'alamat'=>'Jl. Lika-liku D No 29A',
+            'kota'=>'Denpasar',
+            'telp'=>'036445544',
+            'wa'=>'0866554433',
+        ],
+    ];
     public function index(){
-        $dt= [
-            [
-                'idbuku'=>1,
-                'namateman'=>'ratatui',
-                'alamat'=>'Jl. Lurus Trus Blok D.29A',
-                'kota'=>'Tabanan',
-                'telp'=>'36376893',
-                'wa'=>'75427882',
+        $dt = $this->dta;
+        return view('teman',compact('dt') ) ;
+    }
+    public function selengkapnya($id){
+        $dt = collect($this->dta)->firstWhere('idbuku',$id);
 
-            ],
-            [
-                'idbuku'=>2,
-                'namateman'=>'veve',
-                'alamat'=>'Jl. belakang Trus Blok D.29A',
-                'kota'=>'Singaraja',
-                'telp'=>'24678578',
-                'wa'=>'72854725',
-            ],
-        ];
-        return view('teman',compact('dt') );
+        if(!$dt){
+            abort(404,"Data tidak dengan $id ditemukan");
+        }
+
+        return view('datateman',compact('dt'));
     }
 }
